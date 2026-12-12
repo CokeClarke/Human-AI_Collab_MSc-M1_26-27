@@ -126,7 +126,7 @@ def chal_html(c):
     s.append(f'<div class="two"><section><h4>The problem</h4>{md(prob)}</section><section><h4>Target user</h4>{md(user)}</section></div>')
     hmin, tmin = get(c, "Minimum version"); hamb, tamb = get(c, "Ambitious version")
     s.append(f'<div class="two"><section class="box min"><h4>Minimum version <span class="when">Prototype 0 · Session 5</span></h4>{render_min(tmin)}</section>'
-             f'<section class="box amb"><h4>Ambitious version <span class="when">Final Prototype · Session 7</span></h4>{md(tamb)}</section></div>')
+             f'<section class="box amb"><h4>Ambitious version <span class="when">Final Prototype · Session 7</span></h4>{md(tamb)}<p class="amb-note">You do not need all of these. One or two, done well, beat five done superficially.</p></section></div>')
     _, ai = get(c, "Where AI fits")
     extra = ""
     if "If you build" in tamb:
@@ -135,7 +135,7 @@ def chal_html(c):
     _, data = get(c, "Data you can use"); _, env = get(c, "Environmental angle"); _, outl = get(c, "Suggested outlet")
     s.append(f'<div class="two"><section><h4>Data you can use</h4>{md(data)}</section><section><h4>Environmental angle</h4>{md(env)}<h4>Suggested outlet</h4>{md(outl)}</section></div>')
     _, traps = get(c, "Known traps"); _, road = get(c, "Roadmap")
-    s.append(f'<div class="two"><section class="box traps"><h4>Known traps</h4>{md(traps)}</section><section><h4>Roadmap to Prototype 0</h4>{render_roadmap(road)}</section></div>')
+    s.append(f'<div class="two"><section class="box traps"><h4>Known traps</h4>{md(traps)}</section><section><h4>Roadmap</h4>{render_roadmap(road)}</section></div>')
     s.append('<a class="totop" href="#challenges">↑ Back to all challenges</a></article>')
     return "\n".join(s)
 
@@ -248,6 +248,7 @@ td:first-child{{color:var(--tx);font-weight:500}}
 .box{{background:rgba(255,255,255,.03);border:1px solid var(--ln);border-radius:16px;padding:4px 20px 12px;margin-top:18px}}
 .box.min{{border-color:rgba(45,212,255,.35)}} .box.amb{{border-color:rgba(177,140,255,.35)}} .box.traps{{border-color:rgba(255,92,122,.35)}}
 .box h4{{margin-top:16px}}
+.amb-note{{margin:12px 0 4px;padding:10px 14px;border-radius:10px;background:rgba(177,140,255,.12);color:#E2D7FF;font-weight:500;font-size:15px}}
 .chal ul{{padding-left:20px;margin:6px 0}} .chal li{{margin:4px 0}}
 .rut{{border-left:3px solid var(--green);background:rgba(62,224,143,.08);border-radius:0 10px 10px 0;padding:10px 14px;margin:12px 0 6px;font-size:15px}}
 .rut-h{{color:var(--green);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.05em}}
@@ -276,7 +277,7 @@ footer h3{{font-size:16px;color:var(--mut)}}
 <body>
 <div class="orbs"><div class="orb" style="width:620px;height:620px;background:#FFB020;left:-200px;top:-160px"></div><div class="orb" style="width:640px;height:640px;background:#B18CFF;right:-220px;top:30%"></div><div class="orb" style="width:560px;height:560px;background:#2DD4FF;left:20%;bottom:-260px"></div></div>
 <nav><div class="in"><a class="brand" href="#top"><span class="grad">Human &amp; AI</span> Collaboration</a>
-<a class="l" href="#about">About</a><a class="l" href="#rules">Rules</a><a class="l" href="#own">Own project</a><a class="l" href="#lecturers">Lecturer projects</a><a class="l" href="#choosing">Choosing</a><a class="l" href="#roadmap">Roadmap</a><a class="l" href="#challenges">Challenges</a></div></nav>
+<a class="l" href="../">Course home</a><a class="l" href="#about">About</a><a class="l" href="#rules">Rules</a><a class="l" href="#own">Own project</a><a class="l" href="#lecturers">Lecturer projects</a><a class="l" href="#choosing">Choosing</a><a class="l" href="#roadmap">Roadmap</a><a class="l" href="#challenges">Challenges</a></div></nav>
 <div class="wrap" id="top">
 <header class="hero">
 <div class="eyebrow">KEDGE Business School · 2026-2027 · Full-time MSc programmes</div>
